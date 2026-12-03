@@ -1,3 +1,4 @@
 fastapi[standard]
 httpx[http2]
 python-dotenv
+trafilatura

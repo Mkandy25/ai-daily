@@ -21,12 +21,24 @@
         <span>AI Daily</span>
       </a>
       <nav class="main-nav" data-i18n-aria-label="nav.label">
-        <a class="nav-link nav-link-active" href="#articles" data-i18n="nav.news">Actualités</a>
+        <a
+          class="nav-link nav-link-active"
+          href="#articles"
+          data-i18n="nav.news"
+          >Actualités</a
+        >
       </nav>
-      <button class="language-toggle" id="language-toggle" type="button">English</button>
+      <button class="language-toggle" id="language-toggle" type="button">
+        English
+      </button>
       <form class="search-box" id="search-form" role="search">
         <span class="search-icon" aria-hidden="true">⌕</span>
-        <label class="visually-hidden" for="news-search" data-i18n="search.label">Rechercher une actualité</label>
+        <label
+          class="visually-hidden"
+          for="news-search"
+          data-i18n="search.label"
+          >Rechercher une actualité</label
+        >
         <input
           id="news-search"
           type="search"
@@ -40,13 +52,18 @@
       <!-- Présente le sujet du site avant la liste d’articles. -->
       <section class="intro" aria-labelledby="page-title">
         <p class="eyebrow">
-          <span class="status-dot"></span><span data-i18n="intro.eyebrow">Votre veille IA, en un fil</span>
+          <span class="status-dot"></span
+          ><span data-i18n="intro.eyebrow">Votre veille IA, en un fil</span>
         </p>
         <h1 id="page-title">
-          <span data-i18n="intro.title">L’actualité de l’IA,</span><br /><span data-i18n="intro.title.highlight">en clair.</span>
+          <span data-i18n="intro.title">L’actualité de l’IA,</span><br /><span
+            data-i18n="intro.title.highlight"
+            >en clair.</span
+          >
         </h1>
         <p class="intro-copy" data-i18n="intro.copy">
-          Les nouveautés et les idées à suivre dans le domaine de l’intelligence artificielle.
+          Les nouveautés et les idées à suivre dans le domaine de l’intelligence
+          artificielle.
         </p>
       </section>
 
@@ -56,8 +73,12 @@
             <p class="section-kicker" data-i18n="feed.kicker">Le fil</p>
             <h2 id="feed-title" data-i18n="feed.title">Actualités récentes</h2>
           </div>
-          <span class="article-count" id="article-count" aria-live="polite"
-            data-i18n="feed.loading">Chargement…</span
+          <span
+            class="article-count"
+            id="article-count"
+            aria-live="polite"
+            data-i18n="feed.loading"
+            >Chargement…</span
           >
         </div>
 
@@ -102,7 +123,9 @@
         </div>
 
         <p class="demo-notice" id="feed-status" role="status">
-          <span data-i18n="feed.loadingNotice">Chargement des actualités depuis OpenAI News…</span>
+          <span data-i18n="feed.loadingNotice"
+            >Chargement des actualités depuis OpenAI News…</span
+          >
         </p>
 
         <!-- Le script ajoute ici les articles reçus du backend. -->
@@ -113,7 +136,9 @@
         </button>
 
         <p class="empty-state" id="empty-state" role="status" hidden>
-          <span data-i18n="feed.empty">Aucune actualité ne correspond à ta recherche.</span>
+          <span data-i18n="feed.empty"
+            >Aucune actualité ne correspond à ta recherche.</span
+          >
         </p>
       </section>
     </main>
@@ -121,7 +146,9 @@
     <!-- Rappel de l’attribution des contenus à leurs sources originales. -->
     <footer class="site-footer">
       <span>AI Daily</span>
-      <span data-i18n="footer.attribution">Les articles appartiennent à leurs sources originales.</span>
+      <span data-i18n="footer.attribution"
+        >Les articles appartiennent à leurs sources originales.</span
+      >
     </footer>
     <script src="i18n.js" defer></script>
     <script src="app.js" defer></script>
