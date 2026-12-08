@@ -71,7 +71,20 @@
           >
             Générer l’explication en français et en anglais
           </button>
+          <div class="summary-controls" id="summary-controls" hidden>
+            <label for="summary-level" data-i18n="detail.level">Format du résumé</label>
+            <select id="summary-level">
+              <option value="flash" data-i18n="detail.flash">Flash</option>
+              <option value="standard" selected data-i18n="detail.standard">Standard</option>
+              <option value="deep_dive" data-i18n="detail.deepDive">Approfondi</option>
+            </select>
+          </div>
+          <h3 id="summary-headline" hidden></h3>
           <p class="detail-summary" id="detail-summary" hidden></p>
+          <section class="structured-section" id="takeaways-section" hidden><h3 data-i18n="detail.takeaways">Ce qu’il faut retenir</h3><ul id="takeaways-list"></ul></section>
+          <section class="structured-section" id="why-section" hidden><h3 data-i18n="detail.why">Pourquoi c’est important</h3><p id="why-text"></p></section>
+          <section class="structured-section" id="insight-section" hidden><h3 data-i18n="detail.insight">À retenir</h3><p id="insight-text"></p></section>
+          <section class="structured-section" id="ai-insights" hidden><h3>AI Daily Insights</h3><div id="ai-insights-content"></div></section>
           <p class="demo-notice" id="summary-status" role="status" hidden></p>
         </section>
 

@@ -16,9 +16,9 @@ fastapi dev main.py
 
 Ouvre ensuite <http://127.0.0.1:8000/> dans ton navigateur. Pour arrêter le serveur, retourne au terminal et appuie sur `Ctrl+C`.
 
-## Résumés bilingues
+## Résumés structurés bilingues
 
-Le fil RSS fonctionne sans compte Cloudflare. La génération d’explications en français et en anglais est une fonction optionnelle qui utilise Cloudflare Workers AI.
+Le fil RSS fonctionne sans compte Cloudflare. Sur la page d’un article, AI Daily peut générer à la demande un résumé structuré en français et en anglais avec trois formats (Flash, Standard par défaut, Approfondi), des points clés, l’importance de l’annonce et un éclairage éditorial. Seul le format demandé est généré; Flash et Approfondi ne consomment donc pas de génération tant qu’un lecteur ne les sélectionne pas. Les réponses sont mises en cache par article et par format. Les rubriques d’analyse ne sont affichées que si l’article apporte assez d’éléments. La génération utilise Cloudflare Workers AI et le texte complet de l’article; si celui-ci ne peut pas être extrait, le résumé n’est pas généré à partir du seul titre.
 
 Pour l’activer en local, copie `backend/.env.example` vers `backend/.env`, puis renseigne `CLOUDFLARE_ACCOUNT_ID` et `CLOUDFLARE_API_TOKEN`. Le fichier `.env` est ignoré par Git : ne publie jamais son contenu.
 
