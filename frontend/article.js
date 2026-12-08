@@ -4,6 +4,11 @@ const detailArticle = document.querySelector("#detail-article");
 const detailMeta = document.querySelector("#detail-meta");
 const detailTitle = document.querySelector("#detail-title");
 const detailSummary = document.querySelector("#detail-summary");
+const summaryControls = document.querySelector("#summary-controls");
+const summaryLevel = document.querySelector("#summary-level");
+const summaryHeadline = document.querySelector("#summary-headline");
+const takeawaysList = document.querySelector("#takeaways-list");
+const aiInsightsContent = document.querySelector("#ai-insights-content");
 const sourceExcerpt = document.querySelector("#source-excerpt");
 const detailContext = document.querySelector("#detail-context");
 const detailSourceLink = document.querySelector("#detail-source-link");
@@ -17,7 +22,15 @@ const isLocalDevelopment = ["localhost", "127.0.0.1"].includes(
 );
 const API_BASE_URL = isLocalDevelopment ? "http://127.0.0.1:8000" : "";
 let selectedArticle = null;
-let bilingualSummary = null;
+let structuredSummary = null;
+let summaryRequestPending = false;
+
+const insightLabels = {
+  industry_impact: "detail.industryImpact",
+  developer_impact: "detail.developerImpact",
+  research_perspective: "detail.researchPerspective",
+  further_reflection: "detail.furtherReflection",
+};
 
 // Ajoute un séparateur décoratif entre les informations de l’article.
 function createSeparator() {
@@ -30,12 +43,41 @@ function createSeparator() {
 
 // Affiche le résumé généré dans la langue actuellement choisie sur le site.
 function renderGeneratedSummary() {
-  if (!bilingualSummary) {
+  if (!structuredSummary) {
     return;
   }
-
-  detailSummary.textContent = bilingualSummary[i18n.getLanguage()];
+  const lang = i18n.getLanguage();
+  const source = structuredSummary.source;
+  const selectedSummary = structuredSummary.summaries[summaryLevel.value];
+  if (!selectedSummary) return;
+  detailSummary.textContent = selectedSummary[lang];
   detailSummary.hidden = false;
+  summaryControls.hidden = false;
+  summaryHeadline.textContent = source[`headline_${lang}`];
+  summaryHeadline.hidden = false;
+  takeawaysList.replaceChildren(...structuredSummary.key_takeaways.map((item) => {
+    const li = document.createElement("li");
+    li.textContent = item[lang];
+    return li;
+  }));
+  document.querySelector("#takeaways-section").hidden = false;
+  document.querySelector("#why-text").textContent = source[`why_it_matters_${lang}`];
+  document.querySelector("#why-section").hidden = false;
+  document.querySelector("#insight-text").textContent = source[`key_insight_${lang}`];
+  document.querySelector("#insight-section").hidden = false;
+  aiInsightsContent.replaceChildren();
+  Object.entries(structuredSummary.insights).forEach(([key, texts]) => {
+    const text = texts[lang];
+    if (!text) return;
+    const wrapper = document.createElement("div");
+    const heading = document.createElement("h4");
+    heading.textContent = i18n.translate(insightLabels[key] || key);
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    wrapper.append(heading, paragraph);
+    aiInsightsContent.append(wrapper);
+  });
+  document.querySelector("#ai-insights").hidden = aiInsightsContent.childElementCount === 0;
 }
 
 // Affiche les champs réels de l’article sans interpréter le texte source comme du HTML.
@@ -99,17 +141,20 @@ async function loadArticle() {
 
 // Demande une explication dans les deux langues seulement lorsque la personne le souhaite.
 async function generateBilingualSummary() {
-  if (!selectedArticle || generateSummaryButton.disabled) {
+  if (!selectedArticle || summaryRequestPending) {
     return;
   }
 
+  const requestedLevel = summaryLevel.value;
+  summaryRequestPending = true;
   generateSummaryButton.disabled = true;
+  summaryLevel.disabled = true;
   generateSummaryButton.textContent = i18n.translate("detail.generating");
   summaryStatus.hidden = true;
 
   try {
     const response = await fetch(
-      `${API_BASE_URL}/article-summary?url=${encodeURIComponent(selectedArticle.url)}`,
+      `${API_BASE_URL}/article-summary?url=${encodeURIComponent(selectedArticle.url)}&level=${requestedLevel}`,
     );
     if (!response.ok) {
       const errorKey = response.status === 503
@@ -119,14 +164,19 @@ async function generateBilingualSummary() {
     }
 
     const result = await response.json();
-    bilingualSummary = result.summary;
+    structuredSummary = {
+      ...result,
+      summaries: { ...(structuredSummary?.summaries || {}), ...result.summaries },
+    };
     renderGeneratedSummary();
     generateSummaryButton.hidden = true;
   } catch (error) {
     summaryStatus.textContent = error.message || i18n.translate("detail.generateError");
     summaryStatus.hidden = false;
   } finally {
+    summaryRequestPending = false;
     generateSummaryButton.disabled = false;
+    summaryLevel.disabled = false;
     if (!generateSummaryButton.hidden) {
       generateSummaryButton.textContent = i18n.translate("detail.generate");
     }
@@ -135,6 +185,13 @@ async function generateBilingualSummary() {
 
 // Lie l’action de génération au bouton et respecte la langue choisie après chargement.
 generateSummaryButton.addEventListener("click", generateBilingualSummary);
+summaryLevel.addEventListener("change", () => {
+  if (structuredSummary?.summaries[summaryLevel.value]) {
+    renderGeneratedSummary();
+  } else if (selectedArticle) {
+    generateBilingualSummary();
+  }
+});
 window.addEventListener("languagechange", () => {
   if (selectedArticle) {
     renderArticle(selectedArticle);

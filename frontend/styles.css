@@ -217,6 +217,32 @@ a:focus-visible {
   display: none;
 }
 
+.summary-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: var(--muted);
+}
+
+.summary-controls select {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.structured-section {
+  max-width: 650px;
+  margin: 22px 0;
+}
+
+.structured-section li { margin: 8px 0; line-height: 1.6; }
+.structured-section p { line-height: 1.7; }
+.structured-section h4 { margin-bottom: 6px; }
+
 .source-excerpt {
   padding: 14px 16px;
   border-radius: 9px;
